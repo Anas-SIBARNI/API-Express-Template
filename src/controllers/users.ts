@@ -17,10 +17,10 @@ export async function getUsersById(req: Request, res: Response) {
     const { id } = req.params;
     try {
         const [user] = await sql<User[]>`SELECT * FROM users WHERE id = ${id}`;
-        if (!user) res.status(404).json({ error: "Utilisateur introuvable" });
+        if (!user) res.status(404).json({ error: "User not found" });
         res.json(user);
     } catch (err) {
-        res.status(500).json({ error: 'Erreur serveur' })
+        res.status(500).json({ error: 'Server error' })
     }
 }
 
@@ -28,7 +28,7 @@ export async function getUsersById(req: Request, res: Response) {
 export async function registerUser(req: Request, res: Response) {
     const { name, email, password } = req.body as RegisterUserDto
     if (!name || !email || !password) {
-        return res.status(400).json({ error: 'name, email et password sont requis' })
+        return res.status(400).json({ error: 'name, email and password required' })
     }
     try {
         const [registered] = await sql<User[]>`
@@ -39,9 +39,9 @@ export async function registerUser(req: Request, res: Response) {
         res.status(201).json(registered)
     } catch (err: any) {
         if (err.code === '23505') {
-            return res.status(409).json({ error: 'Email déjà utilisé' })
+            return res.status(409).json({ error: 'Email already used' })
         }
-        res.status(500).json({ error: 'Erreur serveur' })
+        res.status(500).json({ error: 'Server error' })
     }
 }
 
@@ -50,7 +50,7 @@ export async function updateUser(req: Request, res: Response) {
     const { id } = req.params
     const { name, email, password } = req.body as UpdateUserDto
     if (!name && !email && !password) {
-        return res.status(400).json({ error: 'Il faut au moins un champ à modifier' })
+        return res.status(400).json({ error: 'One field at least needed' })
     }
     try {
         const [updated] = await sql<User[]>`
@@ -62,13 +62,13 @@ export async function updateUser(req: Request, res: Response) {
         WHERE id = ${id}
         RETURNING *
       `
-        if (!updated) return res.status(404).json({ error: 'Utilisateur introuvable' })
+        if (!updated) return res.status(404).json({ error: 'User not found' })
         res.json(updated)
     } catch (err: any) {
         if (err.code === '23505') {
-            return res.status(409).json({ error: 'Email déjà utilisé' })
+            return res.status(409).json({ error: 'Email already used' })
         }
-        res.status(500).json({ error: 'Erreur serveur' })
+        res.status(500).json({ error: 'Server error' })
     }
 }
 
@@ -79,9 +79,9 @@ export async function deleteUser(req: Request, res: Response) {
       const [deleted] = await sql<User[]>`
         DELETE FROM users WHERE id = ${id} RETURNING *
       `
-      if (!deleted) return res.status(404).json({ error: 'Utilisateur introuvable' })
-      res.json({ message: 'Supprimé', user: deleted })
+      if (!deleted) return res.status(404).json({ error: 'User not found' })
+      res.json({ message: 'Deleted', user: deleted })
     } catch (err) {
-      res.status(500).json({ error: 'Erreur serveur' })
+      res.status(500).json({ error: 'Server error' })
     }
   }
