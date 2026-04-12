@@ -1,6 +1,6 @@
 import { Request, Response } from 'express'
 import sql from '../db'
-import { RegisterUserDto, User } from '../db/types'
+import { RegisterUserDto, UpdateUserDto, User } from '../db/types'
 
 // GET /users
 export async function getUsers(req: Request, res: Response) {
@@ -37,6 +37,33 @@ export async function registerUser(req: Request, res: Response) {
     RETURNING *
   `
         res.status(201).json(registered)
+    } catch (err: any) {
+        if (err.code === '23505') {
+            return res.status(409).json({ error: 'Email déjà utilisé' })
+        }
+        res.status(500).json({ error: 'Erreur serveur' })
+    }
+}
+
+// PATCH /users/:id
+export async function updateUser(req: Request, res: Response) {
+    const { id } = req.params
+    const { name, email, password } = req.body as UpdateUserDto
+    if (!name && !email && !password) {
+        return res.status(400).json({ error: 'Il faut au moins un champ à modifier' })
+    }
+    try {
+        const [updated] = await sql<User[]>`
+        UPDATE users
+        SET
+          name  = COALESCE(${name ?? null}, name),
+          email = COALESCE(${email ?? null}, email),
+          password = COALESCE(${password ?? null}, password)
+        WHERE id = ${id}
+        RETURNING *
+      `
+        if (!updated) return res.status(404).json({ error: 'Utilisateur introuvable' })
+        res.json(updated)
     } catch (err: any) {
         if (err.code === '23505') {
             return res.status(409).json({ error: 'Email déjà utilisé' })
