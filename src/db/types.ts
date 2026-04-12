@@ -5,3 +5,9 @@ export interface User {
     password: string
     registered_at: Date
 }
+
+export interface RegisterUserDto {
+    name: string
+    email: string
+    password: string
+}

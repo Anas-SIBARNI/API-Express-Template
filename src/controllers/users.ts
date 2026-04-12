@@ -1,6 +1,6 @@
 import { Request, Response } from 'express'
 import sql from '../db'
-import { User } from '../db/types'
+import { RegisterUserDto, User } from '../db/types'
 
 // GET /users
 export async function getUsers(req: Request, res: Response) {
@@ -17,9 +17,30 @@ export async function getUsersById(req: Request, res: Response) {
     const { id } = req.params;
     try {
         const [user] = await sql<User[]>`SELECT * FROM users WHERE id = ${id}`;
-        if (!user) res.status(404).json( { error: "Utilisateur introuvable" } );
+        if (!user) res.status(404).json({ error: "Utilisateur introuvable" });
         res.json(user);
     } catch (err) {
+        res.status(500).json({ error: 'Erreur serveur' })
+    }
+}
+
+// POST /users
+export async function registerUser(req: Request, res: Response) {
+    const { name, email, password } = req.body as RegisterUserDto
+    if (!name || !email || !password) {
+        return res.status(400).json({ error: 'name, email et password sont requis' })
+    }
+    try {
+        const [registered] = await sql<User[]>`
+    INSERT INTO users (name, email, password)
+    VALUES (${name}, ${email}, ${password})
+    RETURNING *
+  `
+        res.status(201).json(registered)
+    } catch (err: any) {
+        if (err.code === '23505') {
+            return res.status(409).json({ error: 'Email déjà utilisé' })
+        }
         res.status(500).json({ error: 'Erreur serveur' })
     }
 }
