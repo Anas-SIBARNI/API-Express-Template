@@ -71,3 +71,17 @@ export async function updateUser(req: Request, res: Response) {
         res.status(500).json({ error: 'Erreur serveur' })
     }
 }
+
+// DELETE /users/:id
+export async function deleteUser(req: Request, res: Response) {
+    const { id } = req.params
+    try {
+      const [deleted] = await sql<User[]>`
+        DELETE FROM users WHERE id = ${id} RETURNING *
+      `
+      if (!deleted) return res.status(404).json({ error: 'Utilisateur introuvable' })
+      res.json({ message: 'Supprimé', user: deleted })
+    } catch (err) {
+      res.status(500).json({ error: 'Erreur serveur' })
+    }
+  }
