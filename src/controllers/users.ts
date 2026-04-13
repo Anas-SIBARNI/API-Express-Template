@@ -1,11 +1,12 @@
 import { Request, Response } from 'express'
 import sql from '../db'
 import { RegisterUserDto, UpdateUserDto, User } from '../db/types'
+import * as userService from '../services/users.service'
 
 // GET /users
 export async function getUsers(req: Request, res: Response) {
     try {
-        const users = await sql<User[]>`SELECT * FROM users ORDER BY id`;
+        const users = await userService.getUsers();
         res.json(users);
     } catch (err : any) {
         res.status(500).json({ error: `Server error : ${err.message}` });
