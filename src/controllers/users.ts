@@ -7,8 +7,8 @@ export async function getUsers(req: Request, res: Response) {
     try {
         const users = await sql<User[]>`SELECT * FROM users ORDER BY id`;
         res.json(users);
-    } catch (err) {
-        res.status(500).json({ error: 'Erreur serveur' });
+    } catch (err : any) {
+        res.status(500).json({ error: `Server error : ${err.message}` });
     }
 }
 
@@ -19,8 +19,8 @@ export async function getUsersById(req: Request, res: Response) {
         const [user] = await sql<User[]>`SELECT * FROM users WHERE id = ${id}`;
         if (!user) res.status(404).json({ error: "User not found" });
         res.json(user);
-    } catch (err) {
-        res.status(500).json({ error: 'Server error' })
+    } catch (err : any) {
+        res.status(500).json({ error: `Server error : ${err.message}` })
     }
 }
 
@@ -41,7 +41,7 @@ export async function registerUser(req: Request, res: Response) {
         if (err.code === '23505') {
             return res.status(409).json({ error: 'Email already used' })
         }
-        res.status(500).json({ error: 'Server error' })
+        res.status(500).json({ error: `Server error : ${err.message}` })
     }
 }
 
@@ -68,7 +68,7 @@ export async function updateUser(req: Request, res: Response) {
         if (err.code === '23505') {
             return res.status(409).json({ error: 'Email already used' })
         }
-        res.status(500).json({ error: 'Server error' })
+        res.status(500).json({ error: `Server error : ${err.message}` })
     }
 }
 
@@ -81,7 +81,7 @@ export async function deleteUser(req: Request, res: Response) {
       `
       if (!deleted) return res.status(404).json({ error: 'User not found' })
       res.json({ message: 'Deleted', user: deleted })
-    } catch (err) {
-      res.status(500).json({ error: 'Server error' })
+    } catch (err : any) {
+      res.status(500).json({ error: `Server error : ${err.message}` })
     }
   }
