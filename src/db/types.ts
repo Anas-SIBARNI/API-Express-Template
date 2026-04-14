@@ -6,6 +6,10 @@ export interface UserGET {
 	registered_at: Date;
 }
 
+export interface UserWithPassword extends UserGET {
+    password: string;
+}
+
 export interface RegisterUserDto {
 	name: string;
 	email: string;
@@ -18,4 +22,9 @@ export interface UpdateUserDto {
 	email?: string;
     role_level?: number;
 	password?: string;
+}
+
+export interface UserAuth {
+    id: number;
+    role_level: number;
 }

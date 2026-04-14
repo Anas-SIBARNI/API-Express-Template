@@ -5,14 +5,22 @@ import {
 	getUsersById,
 	registerUser,
 	updateUser,
+  login
 } from '../controllers/users';
+import { verifyToken, requireRole } from '../middlewares/auth';
 
 const router = Router();
 
-router.get('/', getUsers);
-router.get('/:id', getUsersById);
-router.post('/', registerUser);
-router.patch('/:id', updateUser);
-router.delete('/:id', deleteUser);
+// Public routes
+router.post('/register', registerUser);
+router.post('/login', login);
+
+// Private routes
+router.get('/', verifyToken, requireRole(2), getUsers);
+router.get('/:id', verifyToken, requireRole(2), getUsersById);
+router.post('/', verifyToken, requireRole(2), registerUser);
+router.patch('/:id', verifyToken, requireRole(2), updateUser);
+router.delete('/:id', verifyToken, requireRole(2), deleteUser);
+
 
 export default router;

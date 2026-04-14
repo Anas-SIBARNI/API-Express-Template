@@ -1,5 +1,6 @@
-import { UserGET } from '../db/types';
+import { UserAuth, UserGET } from '../db/types';
 import bcrypt from 'bcrypt';
+import jwt from 'jsonwebtoken';
 
 import * as userRepository from '../repositories/user.repository';
 import { AppError } from '../utils/errors';
@@ -40,4 +41,26 @@ export async function updateUser(
 
 export async function deleteById(id: number): Promise<UserGET> {
 	return userRepository.deleteById(id);
+}
+
+export async function loginUser(email: string, passwordPlain: string): Promise<{ user: UserGET, token: string }> {
+    const user = await userRepository.findByEmailWithPassword(email);
+    if (!user) {
+        throw new AppError('User not found', 404);
+    }
+
+    const isMatch = await bcrypt.compare(passwordPlain, user.password);
+    if (!isMatch) {
+        throw new AppError('Invalid password', 401);
+    }
+
+    const token = jwt.sign(
+        { id: user.id, role_level: user.role_level } as UserAuth,
+        process.env.JWT_SECRET!,
+        { expiresIn: '24h' }
+    );
+
+    const { password, ...userWithoutPassword } = user;
+    
+    return { user: userWithoutPassword as UserGET, token };
 }

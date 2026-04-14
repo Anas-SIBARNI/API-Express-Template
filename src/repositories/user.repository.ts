@@ -1,5 +1,5 @@
 import sql from '../db';
-import { UserGET } from '../db/types';
+import { UserGET, UserWithPassword } from '../db/types';
 
 export async function findAll(): Promise<UserGET[]> {
 	const users: UserGET[] = await sql<UserGET[]>`SELECT id, name, email, role_level, registered_at FROM users ORDER BY id`;
@@ -50,4 +50,13 @@ export async function deleteById(id: number): Promise<UserGET> {
         DELETE FROM users WHERE id = ${id} RETURNING id, name, email, role_level, registered_at
       `;
 	return deleted;
+}
+
+export async function findByEmailWithPassword(email: string): Promise<UserWithPassword> {
+    const [user] = await sql<UserWithPassword[]>`
+        SELECT id, name, email, password, role_level, registered_at 
+        FROM users 
+        WHERE email = ${email}
+    `;
+    return user;
 }
