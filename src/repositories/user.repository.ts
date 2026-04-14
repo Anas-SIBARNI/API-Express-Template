@@ -1,13 +1,13 @@
 import sql from '../db';
-import { User } from '../db/types';
+import { UserGET } from '../db/types';
 
-export async function findAll(): Promise<User[]> {
-	const users: User[] = await sql<User[]>`SELECT * FROM users ORDER BY id`;
+export async function findAll(): Promise<UserGET[]> {
+	const users: UserGET[] = await sql<UserGET[]>`SELECT id, name, email, registered_at FROM users ORDER BY id`;
 	return users;
 }
 
-export async function findById(id: number): Promise<User> {
-	const [user] = await sql<User[]>`SELECT * FROM users WHERE id = ${id}`;
+export async function findById(id: number): Promise<UserGET> {
+	const [user] = await sql<UserGET[]>`SELECT id, name, email, registered_at FROM users WHERE id = ${id}`;
 	return user;
 }
 
@@ -15,11 +15,11 @@ export async function registerUser(
 	name: string,
 	email: string,
 	password: string
-): Promise<User> {
-	const [registered] = await sql<User[]>`
+): Promise<UserGET> {
+	const [registered] = await sql<UserGET[]>`
     INSERT INTO users (name, email, password)
     VALUES (${name}, ${email}, ${password})
-    RETURNING *
+    RETURNING id, name, email, registered_at
   `;
 	return registered;
 }
@@ -29,22 +29,22 @@ export async function updateUser(
 	name: string | undefined,
 	email: string | undefined,
 	password: string | undefined
-): Promise<User> {
-	const [updated] = await sql<User[]>`
+): Promise<UserGET> {
+	const [updated] = await sql<UserGET[]>`
         UPDATE users
         SET
           name  = COALESCE(${name ?? null}, name),
           email = COALESCE(${email ?? null}, email),
           password = COALESCE(${password ?? null}, password)
         WHERE id = ${id}
-        RETURNING *
+        RETURNING id, name, email, registered_at
       `;
 	return updated;
 }
 
-export async function deleteById(id: number): Promise<User> {
-	const [deleted] = await sql<User[]>`
-        DELETE FROM users WHERE id = ${id} RETURNING *
+export async function deleteById(id: number): Promise<UserGET> {
+	const [deleted] = await sql<UserGET[]>`
+        DELETE FROM users WHERE id = ${id} RETURNING id, name, email, registered_at
       `;
 	return deleted;
 }

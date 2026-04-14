@@ -1,12 +1,12 @@
-import { User } from '../db/types';
+import { UserGET } from '../db/types';
 
 import * as userRepository from '../repositories/user.repository';
 
-export async function getUsers(): Promise<User[]> {
+export async function getUsers(): Promise<UserGET[]> {
 	return userRepository.findAll();
 }
 
-export async function getUsersById(id: number): Promise<User> {
+export async function getUsersById(id: number): Promise<UserGET> {
 	return userRepository.findById(id);
 }
 
@@ -14,7 +14,7 @@ export async function registerUser(
 	name: string,
 	email: string,
 	password: string
-): Promise<User> {
+): Promise<UserGET> {
 	return userRepository.registerUser(name, email, password);
 }
 
@@ -23,10 +23,10 @@ export async function updateUser(
 	name: string | undefined,
 	email: string | undefined,
 	password: string | undefined
-): Promise<User> {
+): Promise<UserGET> {
 	return userRepository.updateUser(id, name, email, password);
 }
 
-export async function deleteById(id: number): Promise<User> {
+export async function deleteById(id: number): Promise<UserGET> {
 	return userRepository.deleteById(id);
 }

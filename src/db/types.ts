@@ -1,8 +1,7 @@
-export interface User {
+export interface UserGET {
 	id: number;
 	name: string;
 	email: string;
-	password: string;
 	registered_at: Date;
 }
 
