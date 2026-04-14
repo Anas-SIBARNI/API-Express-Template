@@ -27,6 +27,11 @@ const swaggerDocument = {
 									name: { type: 'string', example: 'Anas' },
 									email: { type: 'string', example: 'anas@example.com' },
 									password: { type: 'string', example: 'hashed_secret123' },
+									role_level: { 
+										type: 'integer', 
+										example: 1, 
+										description: 'Optional (default is 0)' 
+									},
 								},
 							},
 						},
@@ -74,6 +79,7 @@ const swaggerDocument = {
 									name: { type: 'string', example: 'Anas Updated' },
 									email: { type: 'string', example: 'new@example.com' },
 									password: { type: 'string', example: 'new_hashed_password' },
+									role_level: { type: 'integer', example: 5 },
 								},
 							},
 						},

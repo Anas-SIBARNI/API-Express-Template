@@ -40,6 +40,7 @@ CREATE TABLE users (
   name          VARCHAR(50),
   email         VARCHAR(255) NOT NULL UNIQUE,
   password      VARCHAR(255) NOT NULL,
+  role_level    INTEGER DEFAULT 0,
   registered_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 ```

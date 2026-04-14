@@ -17,13 +17,14 @@ export async function getUsersById(req: Request, res: Response) {
 
 // POST /users
 export async function registerUser(req: Request, res: Response) {
-	const { name, email, password } = req.body as RegisterUserDto;
-	if (!name || !email || !password) {
-		return res.status(400).json({ error: 'name, email and password required' });
+	const { name, email, role_level, password } = req.body as RegisterUserDto;
+	if (!name || !email || role_level == undefined || !password) {
+		return res.status(400).json({ error: 'name, email, role_level and password required' });
 	}
 	const registered: UserGET = await userService.registerUser(
 		name,
 		email,
+        role_level,
 		password
 	);
 	res.status(201).json(registered);
@@ -32,14 +33,15 @@ export async function registerUser(req: Request, res: Response) {
 // PATCH /users/:id
 export async function updateUser(req: Request, res: Response) {
 	const { id } = req.params;
-	const { name, email, password } = req.body as UpdateUserDto;
-	if (!name && !email && !password) {
+	const { name, email, role_level, password } = req.body as UpdateUserDto;
+	if (!name && !email && role_level == undefined && !password) {
 		return res.status(400).json({ error: 'One field at least needed' });
 	}
 	const updated: UserGET = await userService.updateUser(
 		Number(id),
 		name,
 		email,
+        role_level,
 		password
 	);
 	res.json(updated);
