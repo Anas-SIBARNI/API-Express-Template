@@ -17,7 +17,7 @@ export async function getUsers(req: Request, res: Response) {
 export async function getUsersById(req: Request, res: Response) {
     const { id } = req.params;
     try {
-        const [user] = await sql<User[]>`SELECT * FROM users WHERE id = ${id}`;
+        const user : User = await userService.getUsersById(Number(id));
         if (!user) res.status(404).json({ error: "User not found" });
         res.json(user);
     } catch (err : any) {
