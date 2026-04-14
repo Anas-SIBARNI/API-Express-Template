@@ -2,13 +2,18 @@ import { UserGET } from '../db/types';
 import bcrypt from 'bcrypt';
 
 import * as userRepository from '../repositories/user.repository';
+import { AppError } from '../utils/errors';
 
 export async function getUsers(): Promise<UserGET[]> {
 	return userRepository.findAll();
 }
 
 export async function getUsersById(id: number): Promise<UserGET> {
-	return userRepository.findById(id);
+	const user = await userRepository.findById(id);
+	if (!user) {
+		throw new AppError('User not found', 404);
+	}
+	return user;
 }
 
 export async function registerUser(

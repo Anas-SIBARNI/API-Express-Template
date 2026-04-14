@@ -4,24 +4,15 @@ import * as userService from '../services/users.service';
 
 // GET /users
 export async function getUsers(req: Request, res: Response) {
-	try {
-		const users: UserGET[] = await userService.getUsers();
-		res.json(users);
-	} catch (err: any) {
-		res.status(500).json({ error: `Server error : ${err.message}` });
-	}
+	const users: UserGET[] = await userService.getUsers();
+	res.json(users);
 }
 
 // GET /users/:id
 export async function getUsersById(req: Request, res: Response) {
 	const { id } = req.params;
-	try {
-		const user: UserGET = await userService.getUsersById(Number(id));
-		if (!user) res.status(404).json({ error: 'User not found' });
-		res.json(user);
-	} catch (err: any) {
-		res.status(500).json({ error: `Server error : ${err.message}` });
-	}
+	const user: UserGET = await userService.getUsersById(Number(id));
+	res.json(user);
 }
 
 // POST /users
@@ -30,19 +21,12 @@ export async function registerUser(req: Request, res: Response) {
 	if (!name || !email || !password) {
 		return res.status(400).json({ error: 'name, email and password required' });
 	}
-	try {
-		const registered: UserGET = await userService.registerUser(
-			name,
-			email,
-			password
-		);
-		res.status(201).json(registered);
-	} catch (err: any) {
-		if (err.code === '23505') {
-			return res.status(409).json({ error: 'Email already used' });
-		}
-		res.status(500).json({ error: `Server error : ${err.message}` });
-	}
+	const registered: UserGET = await userService.registerUser(
+		name,
+		email,
+		password
+	);
+	res.status(201).json(registered);
 }
 
 // PATCH /users/:id
@@ -52,31 +36,18 @@ export async function updateUser(req: Request, res: Response) {
 	if (!name && !email && !password) {
 		return res.status(400).json({ error: 'One field at least needed' });
 	}
-	try {
-		const updated: UserGET = await userService.updateUser(
-			Number(id),
-			name,
-			email,
-			password
-		);
-		if (!updated) return res.status(404).json({ error: 'User not found' });
-		res.json(updated);
-	} catch (err: any) {
-		if (err.code === '23505') {
-			return res.status(409).json({ error: 'Email already used' });
-		}
-		res.status(500).json({ error: `Server error : ${err.message}` });
-	}
+	const updated: UserGET = await userService.updateUser(
+		Number(id),
+		name,
+		email,
+		password
+	);
+	res.json(updated);
 }
 
 // DELETE /users/:id
 export async function deleteUser(req: Request, res: Response) {
 	const { id } = req.params;
-	try {
-		const deleted: UserGET = await userService.deleteById(Number(id));
-		if (!deleted) return res.status(404).json({ error: 'User not found' });
-		res.json({ message: 'Deleted', user: deleted });
-	} catch (err: any) {
-		res.status(500).json({ error: `Server error : ${err.message}` });
-	}
+	const deleted: UserGET = await userService.deleteById(Number(id));
+	res.json({ message: 'Deleted', user: deleted });
 }
