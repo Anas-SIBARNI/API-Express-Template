@@ -1,4 +1,5 @@
 import { UserGET } from '../db/types';
+import bcrypt from 'bcrypt';
 
 import * as userRepository from '../repositories/user.repository';
 
@@ -15,7 +16,8 @@ export async function registerUser(
 	email: string,
 	password: string
 ): Promise<UserGET> {
-	return userRepository.registerUser(name, email, password);
+    const hashedPassword = await bcrypt.hash(password, process.env.SALT_ROUNDS!);
+	return userRepository.registerUser(name, email, hashedPassword);
 }
 
 export async function updateUser(
@@ -24,7 +26,9 @@ export async function updateUser(
 	email: string | undefined,
 	password: string | undefined
 ): Promise<UserGET> {
-	return userRepository.updateUser(id, name, email, password);
+    // If password is provided, hash it. Otherwise, keep it undefined to not update it.
+    const hashedPassword = password ? await bcrypt.hash(password, process.env.SALT_ROUNDS!) : undefined;
+	return userRepository.updateUser(id, name, email, hashedPassword);
 }
 
 export async function deleteById(id: number): Promise<UserGET> {
