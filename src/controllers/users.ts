@@ -1,74 +1,78 @@
-import { Request, Response } from "express";
-import sql from "../db";
-import { RegisterUserDto, UpdateUserDto, User } from "../db/types";
-import * as userService from "../services/users.service";
+import { Request, Response } from 'express';
+import { RegisterUserDto, UpdateUserDto, User } from '../db/types';
+import * as userService from '../services/users.service';
 
 // GET /users
 export async function getUsers(req: Request, res: Response) {
-  try {
-    const users = await userService.getUsers();
-    res.json(users);
-  } catch (err: any) {
-    res.status(500).json({ error: `Server error : ${err.message}` });
-  }
+	try {
+		const users = await userService.getUsers();
+		res.json(users);
+	} catch (err: any) {
+		res.status(500).json({ error: `Server error : ${err.message}` });
+	}
 }
 
 // GET /users/:id
 export async function getUsersById(req: Request, res: Response) {
-  const { id } = req.params;
-  try {
-    const user: User = await userService.getUsersById(Number(id));
-    if (!user) res.status(404).json({ error: "User not found" });
-    res.json(user);
-  } catch (err: any) {
-    res.status(500).json({ error: `Server error : ${err.message}` });
-  }
+	const { id } = req.params;
+	try {
+		const user: User = await userService.getUsersById(Number(id));
+		if (!user) res.status(404).json({ error: 'User not found' });
+		res.json(user);
+	} catch (err: any) {
+		res.status(500).json({ error: `Server error : ${err.message}` });
+	}
 }
 
 // POST /users
 export async function registerUser(req: Request, res: Response) {
-  const { name, email, password } = req.body as RegisterUserDto;
-  if (!name || !email || !password) {
-    return res.status(400).json({ error: "name, email and password required" });
-  }
-  try {
-    const registered = await userService.registerUser(name, email, password);
-    res.status(201).json(registered);
-  } catch (err: any) {
-    if (err.code === "23505") {
-      return res.status(409).json({ error: "Email already used" });
-    }
-    res.status(500).json({ error: `Server error : ${err.message}` });
-  }
+	const { name, email, password } = req.body as RegisterUserDto;
+	if (!name || !email || !password) {
+		return res.status(400).json({ error: 'name, email and password required' });
+	}
+	try {
+		const registered = await userService.registerUser(name, email, password);
+		res.status(201).json(registered);
+	} catch (err: any) {
+		if (err.code === '23505') {
+			return res.status(409).json({ error: 'Email already used' });
+		}
+		res.status(500).json({ error: `Server error : ${err.message}` });
+	}
 }
 
 // PATCH /users/:id
 export async function updateUser(req: Request, res: Response) {
-  const { id } = req.params;
-  const { name, email, password } = req.body as UpdateUserDto;
-  if (!name && !email && !password) {
-    return res.status(400).json({ error: "One field at least needed" });
-  }
-  try {
-    const updated = await userService.updateUser(Number(id), name, email, password);
-    if (!updated) return res.status(404).json({ error: "User not found" });
-    res.json(updated);
-  } catch (err: any) {
-    if (err.code === "23505") {
-      return res.status(409).json({ error: "Email already used" });
-    }
-    res.status(500).json({ error: `Server error : ${err.message}` });
-  }
+	const { id } = req.params;
+	const { name, email, password } = req.body as UpdateUserDto;
+	if (!name && !email && !password) {
+		return res.status(400).json({ error: 'One field at least needed' });
+	}
+	try {
+		const updated = await userService.updateUser(
+			Number(id),
+			name,
+			email,
+			password
+		);
+		if (!updated) return res.status(404).json({ error: 'User not found' });
+		res.json(updated);
+	} catch (err: any) {
+		if (err.code === '23505') {
+			return res.status(409).json({ error: 'Email already used' });
+		}
+		res.status(500).json({ error: `Server error : ${err.message}` });
+	}
 }
 
 // DELETE /users/:id
 export async function deleteUser(req: Request, res: Response) {
-  const { id } = req.params;
-  try {
-    const deleted = await userService.deleteById(Number(id));
-    if (!deleted) return res.status(404).json({ error: "User not found" });
-    res.json({ message: "Deleted", user: deleted });
-  } catch (err: any) {
-    res.status(500).json({ error: `Server error : ${err.message}` });
-  }
+	const { id } = req.params;
+	try {
+		const deleted = await userService.deleteById(Number(id));
+		if (!deleted) return res.status(404).json({ error: 'User not found' });
+		res.json({ message: 'Deleted', user: deleted });
+	} catch (err: any) {
+		res.status(500).json({ error: `Server error : ${err.message}` });
+	}
 }
