@@ -1,26 +1,25 @@
 import { Router } from 'express';
-import {
-	deleteUser,
-	getUsers,
-	getUsersById,
-	registerUser,
-	updateUser,
-  login
-} from '../controllers/users';
 import { verifyToken, requireRole } from '../middlewares/auth';
+import UserRepositoryPostgres from '../repositories/users/UserRepositoryPostgres';
+import UserService from '../services/UserService';
+import UserController from '../controllers/UserController';
+
+const userRepository = new UserRepositoryPostgres();
+const userService = new UserService(userRepository);
+const userController = new UserController(userService);
 
 const router = Router();
 
 // Public routes
-router.post('/register', registerUser);
-router.post('/login', login);
+router.post('/register', userController.registerUser);
+router.post('/login', userController.login);
 
 // Private routes
-router.get('/', verifyToken, requireRole(2), getUsers);
-router.get('/:id', verifyToken, requireRole(2), getUsersById);
-router.post('/', verifyToken, requireRole(2), registerUser);
-router.patch('/:id', verifyToken, requireRole(2), updateUser);
-router.delete('/:id', verifyToken, requireRole(2), deleteUser);
+router.get('/', verifyToken, requireRole(2), userController.getUsers);
+router.get('/:id', verifyToken, requireRole(2), userController.getUsersById);
+router.post('/', verifyToken, requireRole(2), userController.registerUser);
+router.patch('/:id', verifyToken, requireRole(2), userController.updateUser);
+router.delete('/:id', verifyToken, requireRole(2), userController.deleteUser);
 
 
 export default router;
