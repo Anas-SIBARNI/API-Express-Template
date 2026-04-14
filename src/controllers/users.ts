@@ -50,15 +50,7 @@ export async function updateUser(req: Request, res: Response) {
     return res.status(400).json({ error: "One field at least needed" });
   }
   try {
-    const [updated] = await sql<User[]>`
-        UPDATE users
-        SET
-          name  = COALESCE(${name ?? null}, name),
-          email = COALESCE(${email ?? null}, email),
-          password = COALESCE(${password ?? null}, password)
-        WHERE id = ${id}
-        RETURNING *
-      `;
+    const updated = await userService.updateUser(Number(id), name, email, password);
     if (!updated) return res.status(404).json({ error: "User not found" });
     res.json(updated);
   } catch (err: any) {

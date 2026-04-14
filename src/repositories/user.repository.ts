@@ -19,3 +19,18 @@ export async function registerUser(name: string, email: string, password: string
   `;
   return registered;
 }
+
+
+
+export async function updateUser(id: number, name: string | undefined, email: string | undefined, password: string | undefined): Promise<User> {
+  const [updated] = await sql<User[]>`
+        UPDATE users
+        SET
+          name  = COALESCE(${name ?? null}, name),
+          email = COALESCE(${email ?? null}, email),
+          password = COALESCE(${password ?? null}, password)
+        WHERE id = ${id}
+        RETURNING *
+      `;
+  return updated;
+}
