@@ -65,9 +65,7 @@ export async function updateUser(req: Request, res: Response) {
 export async function deleteUser(req: Request, res: Response) {
   const { id } = req.params;
   try {
-    const [deleted] = await sql<User[]>`
-        DELETE FROM users WHERE id = ${id} RETURNING *
-      `;
+    const deleted = await userService.deleteById(Number(id));
     if (!deleted) return res.status(404).json({ error: "User not found" });
     res.json({ message: "Deleted", user: deleted });
   } catch (err: any) {

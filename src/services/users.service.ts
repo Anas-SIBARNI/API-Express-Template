@@ -18,3 +18,7 @@ export async function registerUser(name: string, email: string, password: string
 export async function updateUser(id: number, name: string | undefined, email: string | undefined, password: string | undefined): Promise<User> {
   return userRepository.updateUser(id, name, email, password);
 }
+
+export async function deleteById(id: number): Promise<User> {
+  return userRepository.deleteById(id);
+}

@@ -34,3 +34,11 @@ export async function updateUser(id: number, name: string | undefined, email: st
       `;
   return updated;
 }
+
+export async function deleteById(id: number): Promise<User> {
+  const [deleted] = await sql<User[]>`
+        DELETE FROM users WHERE id = ${id} RETURNING *
+      `;
+  return deleted;
+}
+
