@@ -53,3 +53,23 @@ INSERT INTO users (name, email, password) VALUES
   ('Mouhammed', 'mouhammed@example.com', 'hashed_password_2'),
   ('Nassim',    'nassim@example.com',    'hashed_password_3');
 ```
+
+## Database for tests
+
+Instead of using mocks, we use real data, but on another database :
+
+```sh
+docker run -d \
+  --name api-express-test \         
+  -e POSTGRES_USER=api-express-test \
+  -e POSTGRES_PASSWORD=api-express-test \
+  -e POSTGRES_DB=api-express-test \
+  -p 5433:5432 \
+  postgres:16
+```
+
+To execute `SQL` commands into the container :
+
+```sh
+docker exec -it api-express-test psql -U api-express-test -d api-express-test
+```
