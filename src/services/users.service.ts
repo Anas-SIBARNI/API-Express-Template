@@ -23,7 +23,7 @@ export async function registerUser(
     role_level: number | undefined,
 	password: string
 ): Promise<UserGET> {
-    const hashedPassword = await bcrypt.hash(password, process.env.SALT_ROUNDS!);
+    const hashedPassword = await bcrypt.hash(password, Number(process.env.SALT_ROUNDS!));
 	return userRepository.registerUser(name, email, hashedPassword, role_level);
 }
 
@@ -35,7 +35,7 @@ export async function updateUser(
 	password: string | undefined
 ): Promise<UserGET> {
     // If password is provided, hash it. Otherwise, keep it undefined to not update it.
-    const hashedPassword = password ? await bcrypt.hash(password, process.env.SALT_ROUNDS!) : undefined;
+    const hashedPassword = password ? await bcrypt.hash(password, Number(process.env.SALT_ROUNDS!)) : undefined;
 	return userRepository.updateUser(id, name, email, hashedPassword, role_level);
 }
 
