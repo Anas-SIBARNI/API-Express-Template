@@ -1,22 +1,69 @@
-# API-EXPRESS
+# API-Express: Modern RESTful Template
 
-This is a template for building a simple REST API with Express and Postgres.
+A clean REST API template built with **Express 5**, **TypeScript**, and **PostgreSQL**. This project follows a solid **Layered Architecture** (Controller, Service, Repository) to ensure maintainability and testability.
 
-## Get started
+---
 
-```sh
-npm run dev
+## Key Features
+
+-   **Layered Architecture**: Decoupled concerns with Controller, Service, and Repository patterns.
+-   **PostgreSQL with `postgres.js`**: High-performance, lightweight database driver.
+-   **Authentication & RBAC**: Secure JWT-based authentication with Role-Based Access Control (RBAC).
+-   **API Documentation**: Automated Swagger/OpenAPI documentation.
+-   **Comprehensive Testing**: Integration testing with **Vitest** and **Supertest** using a dedicated test database.
+-   **Modern Express**: Utilizing the latest Express 5 features (like improved error handling).
+
+---
+
+## Tech Stack
+
+-   **Runtime**: Node.js
+-   **Framework**: Express 5 (TypeScript)
+-   **Database**: PostgreSQL
+-   **Auth**: JWT (jsonwebtoken) & bcrypt
+-   **Documentation**: Swagger UI
+-   **Testing**: Vitest, Supertest
+-   **Containerization**: Docker (for PostgreSQL)
+
+---
+
+## Project Structure
+
+```text
+src/
+├── controllers/    # Request handling & input validation
+├── services/       # Core business logic
+├── repositories/   # Data access layer (PostgreSQL implementation)
+├── db/             # Database connection & types
+├── routes/         # Express route definitions
+├── middlewares/    # Auth, Error handling
+├── utils/          # Shared helper : error
+├── __tests__/      # integration tests
+├── app.ts          # Express application setup
+└── index.ts        # Entry point
 ```
 
-## Documentation
+---
 
-There is a `Swagger` documentation for this API : `http://localhost:3000/docs`
+## Getting Started
 
-## Database
+### 1. Clone & Install
+```bash
+git clone git@github.com:Anas-SIBARNI/API-Express-Template.git
+cd API-Express-Template
+npm i
+```
 
-`Postgres` in a `Docker` container :
+### 2. Environment Setup
+Copy the example environment file and adjust the values if needed:
+```bash
+cp .env.example .env
+cp .env.example .env.test
+```
 
-```sh
+### 3. Database Setup (Docker)
+Start a PostgreSQL instance for development:
+```bash
 docker run -d \
   --name api-express \         
   -e POSTGRES_USER=api-express \
@@ -26,15 +73,9 @@ docker run -d \
   postgres:16
 ```
 
-To execute `SQL` commands into the container :
-
-```sh
-docker exec -it api-express psql -U api-express -d api-express
-```
-
-Table `users` :
-
-```sql
+Initialize the database schema:
+```bash
+docker exec -it api-express psql -U api-express -d api-express -c "
 CREATE TABLE users (
   id            SERIAL PRIMARY KEY,
   name          VARCHAR(50),
@@ -42,23 +83,35 @@ CREATE TABLE users (
   password      VARCHAR(255) NOT NULL,
   role_level    INTEGER DEFAULT 0,
   registered_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
+);"
 ```
 
-Insert some data :
-
-```sql
-INSERT INTO users (name, email, password) VALUES
-  ('Anas',      'anas@example.com',      'hashed_password_1'),
-  ('Mouhammed', 'mouhammed@example.com', 'hashed_password_2'),
-  ('Nassim',    'nassim@example.com',    'hashed_password_3');
+### 4. Run Development Server
+```bash
+npm run dev
 ```
+The API must be available at `http://localhost:3000`.
 
-## Database for tests
+---
 
-Instead of using mocks, we use real data, but on another database :
+## API Documentation
 
-```sh
+The interactive Swagger documentation is available at: **`http://localhost:3000/docs`**
+
+### Core Endpoints:
+-   `POST /users/register`: Register a new account.
+-   `POST /users/login`: Authenticate and receive a JWT.
+-   `GET /users`: List all users (Requires Token + Role Level 2).
+-   `PATCH /users/:id`: Update user details (Requires Token + Role Level 2).
+
+---
+
+## Testing
+
+We use a dedicated database for integration tests to ensure data isolation.
+
+### Setup Test Database
+```bash
 docker run -d \
   --name api-express-test \         
   -e POSTGRES_USER=api-express-test \
@@ -68,8 +121,29 @@ docker run -d \
   postgres:16
 ```
 
-To execute `SQL` commands into the container :
-
-```sh
-docker exec -it api-express-test psql -U api-express-test -d api-express-test
+### Run Tests
+```bash
+npm test
 ```
+
+---
+
+## Available Scripts
+
+| Script      | Description                                      |
+| ----------- | ------------------------------------------------ |
+| `npm run dev`   | Starts the development server with hot-reload.   |
+| `npm test`      | Runs the test suite using Vitest.               |
+
+---
+
+## Security
+
+-   **Passwords**: Hashed using `bcrypt` with configurable (`.env`) salt rounds.
+-   **Authorization**: JWT tokens are used for stateless authentication.
+-   **RBAC**: Middleware checks `role_level` on protected routes.
+-   **Environment**: Sensitive data is managed via `.env` files.
+
+---
+
+by Anas SIBARNI, a student Full-Stack Developer.
