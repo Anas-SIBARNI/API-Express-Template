@@ -18,7 +18,7 @@ export default class UserController {
 		res.json(user);
 	}
 
-	// POST /users
+	// POST /users/register
 	registerUser = async (req: Request, res: Response) => {
 		const { name, email, role_level, password } = req.body as RegisterUserDto;
 		if (!name || !email || !password) {

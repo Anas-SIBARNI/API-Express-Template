@@ -107,39 +107,7 @@ const swaggerDocument = {
 					403: { description: 'Forbidden - Role level 2 required' },
 				},
 			},
-			post: {
-				summary: 'Register a new user',
-				tags: ['Users'],
-				security: [{ bearerAuth: [] }],
-				requestBody: {
-					required: true,
-					content: {
-						'application/json': {
-							schema: {
-								type: 'object',
-								required: ['name', 'email', 'password'],
-								properties: {
-									name: { type: 'string', example: 'Anas' },
-									email: { type: 'string', example: 'anas@example.com' },
-									password: { type: 'string', example: 'secret123' },
-									role_level: {
-										type: 'integer',
-										example: 1,
-										description: 'Optional (default is 0)',
-									},
-								},
-							},
-						},
-					},
-				},
-				responses: {
-					201: { description: 'User created' },
-					400: { description: 'Missing field(s)' },
-					401: { description: 'Unauthorized' },
-					403: { description: 'Forbidden - Role level 2 required' },
-					409: { description: 'Email already used' },
-				},
-			},
+			
 		},
 		'/users/{id}': {
 			get: {
