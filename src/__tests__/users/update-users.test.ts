@@ -72,7 +72,7 @@ describe('PATCH /users/:id', () => {
 			.send({});
 
 		expect(response.status).toBe(400);
-		expect(response.body.error).toBe('One field at least needed');
+		expect(response.body).toHaveProperty('errors');
 	});
 
 	it('should update user name successfully', async () => {

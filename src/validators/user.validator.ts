@@ -7,6 +7,11 @@ export const registerSchema = z.object({
   role_level: z.number().int().min(0).optional(),
 });
 
+export const loginSchema = z.object({
+  email: z.email('Invalid email format'),
+  password: z.string().min(1, 'Password is required'),
+});
+
 export const updateSchema = z.object({
   name: z.string().min(3).optional(),
   email: z.email().optional(),

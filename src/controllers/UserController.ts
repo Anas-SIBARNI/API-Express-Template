@@ -21,11 +21,6 @@ export default class UserController {
 	// POST /users/register
 	registerUser = async (req: Request, res: Response) => {
 		const { name, email, role_level, password } = req.body as RegisterUserDto;
-		if (!name || !email || !password) {
-			return res
-				.status(400)
-				.json({ error: 'name, email and password required' });
-		}
 		const registered: UserGET = await this.userService.registerUser(
 			name,
 			email,
@@ -39,9 +34,6 @@ export default class UserController {
 	updateUser = async (req: Request, res: Response) => {
 		const { id } = req.params;
 		const { name, email, role_level, password } = req.body as UpdateUserDto;
-		if (!name && !email && role_level == undefined && !password) {
-			return res.status(400).json({ error: 'One field at least needed' });
-		}
 		const updated: UserGET = await this.userService.updateUser(
 			Number(id),
 			name,
@@ -62,11 +54,6 @@ export default class UserController {
 	// POST /users/login
 	login = async (req: Request, res: Response) => {
 		const { email, password } = req.body;
-
-		if (!email || !password) {
-			return res.status(400).json({ error: 'email and password required' });
-		}
-
 		const userAndToken = await this.userService.loginUser(email, password);
 		res.json(userAndToken);
 	}

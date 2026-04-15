@@ -1,5 +1,5 @@
 import request from 'supertest';
-import { expect, describe, it, beforeEach, afterAll, beforeAll } from 'vitest';
+import { expect, describe, it, beforeEach, afterAll } from 'vitest';
 import app from '../../app';
 import sql from '../../db';
 

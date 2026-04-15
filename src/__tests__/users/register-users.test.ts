@@ -46,7 +46,9 @@ describe('POST /users/register (Public)', () => {
 		});
 
 		expect(response.status).toBe(400);
-		expect(response.body.error).toBe('name, email and password required');
+		expect(response.body).toHaveProperty('errors');
+		expect(Array.isArray(response.body.errors.name)).toBe(true);
+		expect(response.body.errors.name.length).toBeGreaterThan(0);
 	});
 
 	it('should return 400 if email is missing', async () => {
@@ -56,7 +58,9 @@ describe('POST /users/register (Public)', () => {
 		});
 
 		expect(response.status).toBe(400);
-		expect(response.body.error).toBe('name, email and password required');
+		expect(response.body).toHaveProperty('errors');
+		expect(Array.isArray(response.body.errors.email)).toBe(true);
+		expect(response.body.errors.email.length).toBeGreaterThan(0);
 	});
 
 	it('should return 400 if password is missing', async () => {
@@ -66,7 +70,9 @@ describe('POST /users/register (Public)', () => {
 		});
 
 		expect(response.status).toBe(400);
-		expect(response.body.error).toBe('name, email and password required');
+		expect(response.body).toHaveProperty('errors');
+		expect(Array.isArray(response.body.errors.password)).toBe(true);
+		expect(response.body.errors.password.length).toBeGreaterThan(0);
 	});
 
 	it('should return 409 if email already exists', async () => {

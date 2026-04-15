@@ -61,13 +61,17 @@ describe('POST /users/login', () => {
 			password: 'password123',
 		});
 		expect(noEmail.status).toBe(400);
-		expect(noEmail.body.error).toBe('email and password required');
+		expect(noEmail.body).toHaveProperty('errors');
+		expect(Array.isArray(noEmail.body.errors.email)).toBe(true);
+		expect(noEmail.body.errors.email.length).toBeGreaterThan(0);
 
 		const noPassword = await request(app).post('/users/login').send({
 			email: 'login@example.com',
 		});
 		expect(noPassword.status).toBe(400);
-		expect(noPassword.body.error).toBe('email and password required');
+		expect(noPassword.body).toHaveProperty('errors');
+		expect(Array.isArray(noPassword.body.errors.password)).toBe(true);
+		expect(noPassword.body.errors.password.length).toBeGreaterThan(0);
 	});
 });
 
