@@ -1,4 +1,4 @@
-import { UserGET, UserWithPassword } from "../../db/types";
+import { UserGET, UserWithPassword } from "../../domain/types";
 
 export default interface UserRepository {
 	findAll(): Promise<UserGET[]>;

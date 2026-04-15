@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { RegisterUserDto, UpdateUserDto, UserGET } from '../db/types';
+import { RegisterUserDto, UpdateUserDto, UserGET } from '../domain/types';
 import UserService from '../services/UserService';
 
 export default class UserController {

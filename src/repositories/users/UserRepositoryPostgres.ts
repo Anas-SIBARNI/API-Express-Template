@@ -1,5 +1,5 @@
 import sql from '../../db';
-import { UserGET, UserWithPassword } from '../../db/types';
+import { UserGET, UserWithPassword } from '../../domain/types';
 import UserRepository from './UserRepository';
 
 export default class UserRepositoryPostgres implements UserRepository {

@@ -1,4 +1,4 @@
-import { UserAuth, UserGET } from '../db/types';
+import { UserAuth, UserGET } from '../domain/types';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 
