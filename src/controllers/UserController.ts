@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { RegisterUserDto, UpdateUserDto, UserGET } from '../domain/types';
+import { LoginUserDTO, RegisterUserDTO, UpdateUserDTO, UserGET } from '../domain/types';
 import UserService from '../services/UserService';
 
 export default class UserController {
@@ -20,7 +20,7 @@ export default class UserController {
 
 	// POST /users/register
 	registerUser = async (req: Request, res: Response) => {
-		const { name, email, role_level, password } = req.body as RegisterUserDto;
+		const { name, email, role_level, password } = req.body as RegisterUserDTO;
 		const registered: UserGET = await this.userService.registerUser(
 			name,
 			email,
@@ -33,7 +33,7 @@ export default class UserController {
 	// PATCH /users/:id
 	updateUser = async (req: Request, res: Response) => {
 		const { id } = req.params;
-		const { name, email, role_level, password } = req.body as UpdateUserDto;
+		const { name, email, role_level, password } = req.body as UpdateUserDTO;
 		const updated: UserGET = await this.userService.updateUser(
 			Number(id),
 			name,
@@ -53,7 +53,7 @@ export default class UserController {
 
 	// POST /users/login
 	login = async (req: Request, res: Response) => {
-		const { email, password } = req.body;
+		const { email, password } = req.body as LoginUserDTO;
 		const userAndToken = await this.userService.loginUser(email, password);
 		res.json(userAndToken);
 	}
