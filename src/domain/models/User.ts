@@ -1,6 +1,4 @@
-// import { AppError } from '../errors/AppError';
-
-import { AppError } from "../../utils/errors";
+import { AppError } from '../errors/AppError';
 
 export class User {
 	constructor(

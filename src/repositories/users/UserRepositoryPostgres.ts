@@ -1,6 +1,6 @@
 import sql from '../../db';
-import { UserGET, UserWithPassword } from '../../domain/types';
-import UserRepository from './UserRepository';
+import { UserGET, UserWithPassword } from '../../infrastructure/types';
+import UserRepository from '../../application/ports/out/IUserRepository';
 
 export default class UserRepositoryPostgres implements UserRepository {
 	async findAll(): Promise<UserGET[]> {

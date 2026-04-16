@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import { LoginUserDTO, RegisterUserDTO, UpdateUserDTO, UserGET } from '../domain/types';
-import UserService from '../services/UserService';
+import { LoginUserDTO, RegisterUserDTO, UpdateUserDTO, UserGET } from '../infrastructure/types';
+import UserService from '../application/services/UserService';
 
 export default class UserController {
 	constructor(private readonly userService: UserService) {}

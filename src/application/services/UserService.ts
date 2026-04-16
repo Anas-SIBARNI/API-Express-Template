@@ -1,12 +1,16 @@
-import { UserAuth, UserGET } from '../domain/types';
-import bcrypt from 'bcrypt';
-import jwt from 'jsonwebtoken';
+import { AppError } from '../../domain/errors/AppError';
+import { UserAuth, UserGET } from '../../infrastructure/types';
 
-import { AppError } from '../utils/errors';
-import UserRepository from '../repositories/users/UserRepository';
+import { IPasswordHasher } from '../ports/out/IPasswordHasher';
+import { ITokenService } from '../ports/out/ITokenService';
+import UserRepository from '../ports/out/IUserRepository';
 
 export default class UserService {
-	constructor(private readonly userRepository: UserRepository) {}
+	constructor(
+		private readonly userRepository: UserRepository,
+		private readonly passwordHasher: IPasswordHasher,
+		private readonly tokenService: ITokenService
+	) {}
 
 	async getUsers(): Promise<UserGET[]> {
 		return this.userRepository.findAll();
@@ -26,10 +30,7 @@ export default class UserService {
 		role_level: number | undefined,
 		password: string
 	): Promise<UserGET> {
-		const hashedPassword = await bcrypt.hash(
-			password,
-			Number(process.env.SALT_ROUNDS!)
-		);
+		const hashedPassword = await this.passwordHasher.hash(password);
 		return this.userRepository.registerUser(
 			name,
 			email,
@@ -47,7 +48,7 @@ export default class UserService {
 	): Promise<UserGET> {
 		// If password is provided, hash it. Otherwise, keep it undefined to not update it.
 		const hashedPassword = password
-			? await bcrypt.hash(password, Number(process.env.SALT_ROUNDS!))
+			? await this.passwordHasher.hash(password)
 			: undefined;
 		return this.userRepository.updateUser(
 			id,
@@ -71,16 +72,18 @@ export default class UserService {
 			throw new AppError('User not found', 404);
 		}
 
-		const isMatch = await bcrypt.compare(passwordPlain, user.password);
+		const isMatch = await this.passwordHasher.compare(
+			passwordPlain,
+			user.password
+		);
 		if (!isMatch) {
 			throw new AppError('Invalid password', 401);
 		}
 
-		const token = jwt.sign(
-			{ id: user.id, role_level: user.role_level } as UserAuth,
-			process.env.JWT_SECRET!,
-			{ expiresIn: '24h' }
-		);
+		const token = this.tokenService.generateToken({
+			id: user.id,
+			role_level: user.role_level,
+		} as UserAuth);
 
 		const { password, ...userWithoutPassword } = user;
 

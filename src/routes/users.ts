@@ -3,11 +3,13 @@ import { verifyToken, requireRole } from '../middlewares/auth';
 import { validate } from '../middlewares/validate';
 import { registerSchema, loginSchema, updateSchema } from '../validators/user.validator';
 import UserRepositoryPostgres from '../repositories/users/UserRepositoryPostgres';
-import UserService from '../services/UserService';
+import UserService from '../application/services/UserService';
 import UserController from '../controllers/UserController';
+import { BcryptAdapter } from '../infrastructure/adapters/out/security/BcryptAdapter';
+import { JwtAdapter } from '../infrastructure/adapters/out/security/JwtAdapter';
 
 const userRepository = new UserRepositoryPostgres();
-const userService = new UserService(userRepository);
+const userService = new UserService(userRepository, new BcryptAdapter(), new JwtAdapter());
 const userController = new UserController(userService);
 
 const router = Router();

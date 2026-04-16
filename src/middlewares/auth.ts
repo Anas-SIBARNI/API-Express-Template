@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import { UserAuth } from '../domain/types';
+import { UserAuth } from '../infrastructure/types';
 
 export interface AuthRequest extends Request {
 	user?: UserAuth;
