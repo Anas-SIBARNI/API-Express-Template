@@ -13,9 +13,9 @@ export default class UserController {
 	}
 
 	// GET /users/:id
-	getUsersById = async (req: Request, res: Response) => {
+	getUserById = async (req: Request, res: Response) => {
 		const { id } = req.params;
-		const user: UserDTO = await this.userService.getUsersById(Number(id));
+		const user: UserDTO = await this.userService.getUserById(Number(id));
 		res.json(user);
 	}
 

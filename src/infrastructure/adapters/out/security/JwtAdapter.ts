@@ -3,7 +3,7 @@ import { ITokenService } from '../../../../application/ports/out/ITokenService';
 import { UserAuth } from '../../../../domain/types';
 
 export class JwtAdapter implements ITokenService {
-    generateToken(payload: any): string {
+    generateToken(payload: UserAuth): string {
         return jwt.sign(payload, process.env.JWT_SECRET!, { expiresIn: '24h' });
     }
     verifyToken(token: string): UserAuth {

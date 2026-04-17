@@ -16,7 +16,7 @@ export default class UserRepositoryPostgres implements IUserRepository {
 	async findAll(): Promise<User[]> {
 		const rows = await sql<
 			User[]
-		>`SELECT id, name, email, role_level, registered_at, password FROM users ORDER BY id`;
+		>`SELECT id, name, email, role_level, registered_at FROM users ORDER BY id`;
 		return rows.map(this.mapToDomain);
 	}
 
@@ -59,7 +59,7 @@ export default class UserRepositoryPostgres implements IUserRepository {
 
 	async findByEmail(email: string): Promise<User | null> {
 		const rows = await sql<User[]>`
-          SELECT id, name, email, password, role_level, registered_at, password
+          SELECT id, name, email, password, role_level, registered_at
           FROM users 
           WHERE email = ${email}
       `;

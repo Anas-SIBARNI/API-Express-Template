@@ -29,7 +29,7 @@ export default class UserService implements IUserService {
 		return users.map(user => this.toDTO(user));
 	}
 
-	async getUsersById(id: number): Promise<UserDTO> {
+	async getUserById(id: number): Promise<UserDTO> {
 		const user = await this.userRepository.findById(id);
 		if (!user) throw new AppError('User not found', 404);
 		return this.toDTO(user);

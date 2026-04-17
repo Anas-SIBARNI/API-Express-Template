@@ -14,7 +14,7 @@ router.post('/login', validate(loginSchema), userController.login);
 
 // Private routes
 router.get('/', verifyToken, requireRole(2), userController.getUsers);
-router.get('/:id', verifyToken, requireRole(2), userController.getUsersById);
+router.get('/:id', verifyToken, requireRole(2), userController.getUserById);
 router.patch('/:id', verifyToken, requireRole(2), validate(updateSchema), userController.updateUser);
 router.delete('/:id', verifyToken, requireRole(2), userController.deleteUser);
 
