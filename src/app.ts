@@ -1,8 +1,8 @@
 import express from 'express';
-import usersRouter from './routes/users';
 import swaggerUi from 'swagger-ui-express';
 import swaggerDocument from './swagger';
-import { errorHandler } from './middlewares/error';
+import { errorHandler } from './infrastructure/adapters/in/web/middlewares/error';
+import usersRouter from './infrastructure/adapters/in/web/routes/users';
 
 const app = express();
 app.use(express.json());

@@ -1,12 +1,12 @@
 import { Router } from 'express';
-import { verifyToken, requireRole } from '../middlewares/auth';
+import UserRepositoryPostgres from '../../../out/persistence/UserRepositoryPostgres';
+import UserService from '../../../../../application/services/UserService';
+import { BcryptAdapter } from '../../../out/security/BcryptAdapter';
+import { JwtAdapter } from '../../../out/security/JwtAdapter';
+import UserController from '../UserController';
 import { validate } from '../middlewares/validate';
-import { registerSchema, loginSchema, updateSchema } from '../validators/user.validator';
-import UserRepositoryPostgres from '../infrastructure/adapters/out/persistence/UserRepositoryPostgres';
-import UserService from '../application/services/UserService';
-import UserController from '../infrastructure/adapters/in/web/UserController';
-import { BcryptAdapter } from '../infrastructure/adapters/out/security/BcryptAdapter';
-import { JwtAdapter } from '../infrastructure/adapters/out/security/JwtAdapter';
+import { loginSchema, registerSchema, updateSchema } from '../validators/user.validator';
+import { requireRole, verifyToken } from '../middlewares/auth';
 
 const userRepository = new UserRepositoryPostgres();
 const userService = new UserService(userRepository, new BcryptAdapter(), new JwtAdapter());

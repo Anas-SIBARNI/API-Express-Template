@@ -1,5 +1,5 @@
 import z from "zod";
-import { loginSchema, registerSchema, updateSchema } from "../validators/user.validator";
+import { loginSchema, registerSchema, updateSchema } from "./adapters/in/web/validators/user.validator";
 
 export type RegisterUserDTO = z.infer<typeof registerSchema>;
 export type UpdateUserDTO = z.infer<typeof updateSchema>;
