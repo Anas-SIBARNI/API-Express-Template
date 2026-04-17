@@ -6,11 +6,13 @@ import { JwtAdapter } from '../../../out/security/JwtAdapter';
 import UserController from '../UserController';
 import { validate } from '../middlewares/validate';
 import { loginSchema, registerSchema, updateSchema } from '../validators/user.validator';
-import { requireRole, verifyToken } from '../middlewares/auth';
+import { createVerifyToken, requireRole} from '../middlewares/auth';
 
+const jwtAdapter = new JwtAdapter();
 const userRepository = new UserRepositoryPostgres();
-const userService = new UserService(userRepository, new BcryptAdapter(), new JwtAdapter());
+const userService = new UserService(userRepository, new BcryptAdapter(), jwtAdapter);
 const userController = new UserController(userService);
+const verifyToken = createVerifyToken(jwtAdapter);
 
 const router = Router();
 

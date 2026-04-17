@@ -1,3 +1,6 @@
+import { UserAuth } from "../../../domain/types";
+
 export interface ITokenService {
-    generateToken(payload: any): string;
+    generateToken(payload: UserAuth): string;
+    verifyToken(token: string): UserAuth;
 }
