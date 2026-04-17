@@ -21,6 +21,7 @@ export class User {
 		this.passwordHash = passwordHash;
 		this.roleLevel = roleLevel;
 		this.registeredAt = registeredAt;
+		this.validate();
 	}
 
 	private validate(): void {
