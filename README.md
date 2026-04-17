@@ -1,12 +1,12 @@
 # API-Express: Modern RESTful Template
 
-A clean REST API template built with **Express 5**, **TypeScript**, and **PostgreSQL**. This project follows a solid **Layered Architecture** (Controller, Service, Repository) to ensure maintainability and testability.
+A clean REST API template built with **Express 5**, **TypeScript**, and **PostgreSQL**. This project follows a **Hexagonal Architecture** (Ports & Adapters) to ensure maintainability, testability, and clear separation of concerns.
 
 ---
 
 ## Key Features
 
--   **Layered Architecture**: Decoupled concerns with Controller, Service, and Repository patterns.
+-   **Hexagonal Architecture**: Domain-centric design with Ports & Adapters pattern, ensuring the business logic is fully decoupled from infrastructure.
 -   **PostgreSQL with `postgres.js`**: High-performance, lightweight database driver.
 -   **Authentication & RBAC**: Secure JWT-based authentication with Role-Based Access Control (RBAC).
 -   **API Documentation**: Automated Swagger/OpenAPI documentation.
@@ -31,16 +31,34 @@ A clean REST API template built with **Express 5**, **TypeScript**, and **Postgr
 
 ```text
 src/
-├── controllers/    # Request handling & input validation
-├── services/       # Core business logic
-├── repositories/   # Data access layer (PostgreSQL implementation)
-├── db/             # Database connection & types
-├── routes/         # Express route definitions
-├── middlewares/    # Auth, Error handling
-├── utils/          # Shared helper : error
-├── __tests__/      # integration tests
-├── app.ts          # Express application setup
-└── index.ts        # Entry point
+├── domain/                          # Core business logic (no external dependencies)
+│   ├── models/User.ts               # User entity
+│   ├── errors/AppError.ts           # Domain errors
+│   └── types/index.ts               # Domain types (UserDTO, UserAuth)
+├── application/                     # Use cases & port definitions
+│   ├── ports/
+│   │   ├── in/IUserService.ts       # Inbound port (service interface)
+│   │   └── out/                     # Outbound ports
+│   │       ├── IUserRepository.ts   # Repository interface
+│   │       ├── IPasswordHasher.ts   # Password hashing interface
+│   │       └── ITokenService.ts     # Token service interface
+│   └── services/UserService.ts      # Application service (implements inbound port)
+├── infrastructure/                  # Adapters & configuration
+│   ├── adapters/
+│   │   ├── in/web/                  # Inbound adapters (HTTP)
+│   │   │   ├── UserController.ts    # HTTP request handler
+│   │   │   ├── routes/users.ts      # Express route definitions
+│   │   │   ├── middlewares/         # Auth, error handling, validation
+│   │   │   └── validators/          # Zod request schemas
+│   │   └── out/                     # Outbound adapters
+│   │       ├── persistence/         # UserRepositoryPostgres
+│   │       └── security/            # BcryptAdapter, JwtAdapter
+│   ├── config/container.ts          # Composition root (dependency wiring)
+│   └── types.ts                     # HTTP-specific DTOs
+├── db/index.ts                      # Database connection
+├── __tests__/                       # Integration tests
+├── app.ts                           # Express application setup
+└── index.ts                         # Entry point
 ```
 
 ---
