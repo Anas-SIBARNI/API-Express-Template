@@ -25,7 +25,7 @@ export class User {
 	}
 
 	private validate(): void {
-		if (!this.email?.includes('@')) {
+		if (this.email !== undefined && !this.email.includes('@')) {
 			throw new AppError('Invalid email.', 400);
 		}
 		if (this.roleLevel !== undefined && this.roleLevel < 0) {
