@@ -75,14 +75,15 @@ const swaggerDocument = {
 								schema: {
 									type: 'object',
 									properties: {
-                                        token: { type: 'string' },
+										token: { type: 'string' },
 										user: {
 											type: 'object',
 											properties: {
 												id: { type: 'integer' },
 												name: { type: 'string' },
 												email: { type: 'string' },
-												role_level: { type: 'integer' },
+												roleLevel: { type: 'integer' },
+												registeredAt: { type: 'string', format: 'date-time' },
 											},
 										},
 									},
@@ -107,7 +108,7 @@ const swaggerDocument = {
 					403: { description: 'Forbidden - Role level 2 required' },
 				},
 			},
-			
+
 		},
 		'/users/{id}': {
 			get: {
