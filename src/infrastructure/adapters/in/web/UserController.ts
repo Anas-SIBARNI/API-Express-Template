@@ -1,27 +1,28 @@
 import { Request, Response } from 'express';
-import { LoginUserDTO, RegisterUserDTO, UpdateUserDTO, UserGET } from '../infrastructure/types';
-import UserService from '../application/services/UserService';
+import { LoginUserDTO, RegisterUserDTO, UpdateUserDTO } from '../../../types';
+import { UserDTO } from '../../../../domain/types';
+import { IUserService } from '../../../../application/ports/in/IUserService';
 
 export default class UserController {
-	constructor(private readonly userService: UserService) {}
+	constructor(private readonly userService: IUserService) {}
 
 	// GET /users
 	getUsers = async (req: Request, res: Response) => {
-		const users: UserGET[] = await this.userService.getUsers();
+		const users: UserDTO[] = await this.userService.getUsers();
 		res.json(users);
 	}
 
 	// GET /users/:id
 	getUsersById = async (req: Request, res: Response) => {
 		const { id } = req.params;
-		const user: UserGET = await this.userService.getUsersById(Number(id));
+		const user: UserDTO = await this.userService.getUsersById(Number(id));
 		res.json(user);
 	}
 
 	// POST /users/register
 	registerUser = async (req: Request, res: Response) => {
 		const { name, email, role_level, password } = req.body as RegisterUserDTO;
-		const registered: UserGET = await this.userService.registerUser(
+		const registered: UserDTO = await this.userService.registerUser(
 			name,
 			email,
 			role_level,
@@ -34,7 +35,7 @@ export default class UserController {
 	updateUser = async (req: Request, res: Response) => {
 		const { id } = req.params;
 		const { name, email, role_level, password } = req.body as UpdateUserDTO;
-		const updated: UserGET = await this.userService.updateUser(
+		const updated = await this.userService.updateUser(
 			Number(id),
 			name,
 			email,
@@ -47,7 +48,7 @@ export default class UserController {
 	// DELETE /users/:id
 	deleteUser = async (req: Request, res: Response) => {
 		const { id } = req.params;
-		const deleted: UserGET = await this.userService.deleteById(Number(id));
+		const deleted = await this.userService.deleteById(Number(id));
 		res.json({ message: 'Deleted', user: deleted });
 	}
 

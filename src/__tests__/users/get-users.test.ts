@@ -73,7 +73,7 @@ describe('GET /users', () => {
 		expect(Array.isArray(response.body)).toBe(true);
 		expect(response.body.length).toBe(1);
 		expect(response.body[0].email).toBe('user@example.com');
-		expect(response.body[0].role_level).toBe(2);
+		expect(response.body[0].roleLevel).toBe(2);
 		expect(response.body[0]).not.toHaveProperty('password');
 	});
 });
@@ -146,7 +146,7 @@ describe('GET /users/:id', () => {
 
 		expect(response.status).toBe(200);
 		expect(response.body.email).toBe('user@example.com');
-		expect(response.body.role_level).toBe(2);
+		expect(response.body.roleLevel).toBe(2);
 		expect(response.body).not.toHaveProperty('password');
 	});
 });

@@ -2,9 +2,9 @@ import { Router } from 'express';
 import { verifyToken, requireRole } from '../middlewares/auth';
 import { validate } from '../middlewares/validate';
 import { registerSchema, loginSchema, updateSchema } from '../validators/user.validator';
-import UserRepositoryPostgres from '../repositories/users/UserRepositoryPostgres';
+import UserRepositoryPostgres from '../infrastructure/adapters/out/persistence/UserRepositoryPostgres';
 import UserService from '../application/services/UserService';
-import UserController from '../controllers/UserController';
+import UserController from '../infrastructure/adapters/in/web/UserController';
 import { BcryptAdapter } from '../infrastructure/adapters/out/security/BcryptAdapter';
 import { JwtAdapter } from '../infrastructure/adapters/out/security/JwtAdapter';
 

@@ -23,7 +23,7 @@ describe('POST /users/register (Public)', () => {
 		expect(response.body).toHaveProperty('id');
 		expect(response.body.name).toBe('Test User');
 		expect(response.body.email).toBe('test@example.com');
-		expect(response.body.role_level).toBe(0);				// Default role level
+		expect(response.body.roleLevel).toBe(0);				// Default role level
 		expect(response.body).not.toHaveProperty('password');
 	});
 
@@ -36,7 +36,7 @@ describe('POST /users/register (Public)', () => {
 		});
 
 		expect(response.status).toBe(201);
-		expect(response.body.role_level).toBe(2);
+		expect(response.body.roleLevel).toBe(2);
 	});
 
 	it('should return 400 if name is missing', async () => {

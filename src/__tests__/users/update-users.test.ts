@@ -129,7 +129,7 @@ describe('PATCH /users/:id', () => {
 
 		expect(response.status).toBe(200);
 		expect(response.body.email).toBe('newemployee@example.com');
-		expect(response.body.role_level).toBe(3);
+		expect(response.body.roleLevel).toBe(3);
 	});
 
 	it('should update user password', async () => {
